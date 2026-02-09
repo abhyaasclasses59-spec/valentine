@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Tamanna ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins, sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+/* QUESTION */
+#questionBox{ padding:20px; }
+
+h1{
+  font-size:20px;
+  margin-bottom:30px;
+}
+
+/* BUTTONS */
+button{
+  border:none;
+  border-radius:40px;
+  padding:14px 28px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+#yesBtn{
+  background:#ff2e63;
+  color:white;
+  font-weight:bold;
+  box-shadow:0 6px 18px rgba(0,0,0,0.3);
+}
+
+#noBtn{
+  position:absolute;
+  background:white;
+  color:#ff2e63;
+  font-weight:bold;
+}
+
+/* SLIDESHOW */
+#slideshow{
+  position:fixed;
+  inset:0;
+  display:none;
+  background:black;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.show{ opacity:1; }
+
+/* LETTER */
+#letter{
+  position:absolute;
+  bottom:8%;
+  width:92%;
+  background:rgba(0,0,0,0.65);
+  padding:18px;
+  border-radius:18px;
+  font-size:14px;
+  line-height:1.6;
+  white-space:pre-line;
+  display:none;
+}
+
+/* FLOATING EMOJIS */
+.emoji{
+  position:absolute;
+  animation:float 6s linear infinite;
+  font-size:22px;
+}
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* FIREWORKS */
+canvas{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- QUESTION -->
+<div id="questionBox">
+<h1>Hey Babygirl, will you fulfil my tamanna to be my valentine ? 💖</h1>
+<button id="yesBtn">YES 💘</button>
+<button id="noBtn">NO 😜</button>
+</div>
+
+<!-- SLIDESHOW -->
+<div id="slideshow">
+<canvas id="fireworks"></canvas>
+
+<img src="img1.jpg" class="slide">
+<img src="img2.jpg" class="slide">
+<img src="img3.jpg" class="slide">
+<img src="img4.jpg" class="slide">
+<img src="img5.jpg" class="slide">
+<img src="img6.jpg" class="slide">
+
+<video src="video.mp4" class="slide" muted></video>
+
+<img src="img7.jpg" class="slide">
+<img src="img8.jpg" class="slide">
+<img src="img9.jpg" class="slide">
+<img src="img10.jpg" class="slide">
+<img src="img11.jpg" class="slide">
+
+<div id="letter"></div>
+</div>
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const slideshow=document.getElementById("slideshow");
+const questionBox=document.getElementById("questionBox");
+const music=document.getElementById("music");
+
+/* FLOATING NO BUTTON */
+let scale=1;
+
+const phrases=[
+"NO 😝","please 🥺","maan jao 💕","baby please 😭",
+"date pe chalte 🍕","pretty please 😘","say yes ❤️"
+];
+
+function moveNo(){
+  noBtn.style.left=Math.random()*80+"vw";
+  noBtn.style.top=Math.random()*80+"vh";
+  noBtn.innerText=phrases[Math.floor(Math.random()*phrases.length)];
+  scale+=0.15;
+  yesBtn.style.transform=`scale(${scale})`;
+}
+noBtn.onclick=moveNo;
+moveNo();
+
+/* YES CLICK */
+yesBtn.onclick=()=>{
+  questionBox.style.display="none";
+  slideshow.style.display="flex";
+
+  music.play();
+  fireworks();
+  floatingEmojis();
+
+  typeLetter();   // immediate
+  startSlides();  // loops forever
+};
+
+/* CONTINUOUS SLIDESHOW */
+function startSlides(){
+  const slides=document.querySelectorAll(".slide");
+  let i=0;
+
+  function showNext(){
+    slides.forEach(s=>s.classList.remove("show"));
+
+    const current=slides[i];
+    current.classList.add("show");
+
+    let duration=5000;
+
+    if(current.tagName==="VIDEO"){
+      current.currentTime=0;
+      current.play();
+      duration=30000;
+    }
+
+    i=(i+1)%slides.length;
+
+    setTimeout(showNext,duration);
+  }
+
+  showNext();
+}
+
+/* LETTER TYPEWRITER (YOUR EXACT TEXT) */
+function typeLetter(){
+const text = `Roses are red,
+but none shines like you,
+Life feels brighter,
+in everything we do.
+So here’s my heart,
+simple and true.
+Every laugh with you
+is my favorite memory,
+Every moment with you
+is where I want to be
+Your smiles my peace,
+Your laugh’s my favorite sound,
+Somehow my best days
+Are when you’re around.
+Not just for a day Babygirl,
+not just for a season,
+I want you in my life
+for every reason.
+No promises fancy this time,
+just love that’s true —
+Will you be mine…
+my only Valentine ?
+Chiku give your hands to me,
+and i won't let you go this time
+because it fits perfectly in mine
+so pleaseeeee  be my forever Valentineee.
+You’re my today,
+my tomorrowwww,
+and my alwaysssss.
+please come back to me babygirl.
+Love-your 🐰`;
+
+const box=document.getElementById("letter");
+box.style.display="block";
+
+let i=0;
+
+const t=setInterval(()=>{
+  if(i<text.length){
+    box.innerHTML+=text[i];
+    i++;
+  }else{
+    clearInterval(t);
+  }
+},25);
+}
+
+/* FIREWORKS */
+function fireworks(){
+const c=document.getElementById("fireworks");
+const ctx=c.getContext("2d");
+
+c.width=innerWidth;
+c.height=innerHeight;
+
+setInterval(()=>{
+  ctx.fillStyle="rgba(0,0,0,0.25)";
+  ctx.fillRect(0,0,c.width,c.height);
+
+  for(let i=0;i<25;i++){
+    ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+    ctx.beginPath();
+    ctx.arc(Math.random()*c.width,Math.random()*c.height,3,0,6.28);
+    ctx.fill();
+  }
+},80);
+}
+
+/* FLOATING EMOJIS */
+function floatingEmojis(){
+const em=["❤️","💕","😘","🥰","🌸"];
+setInterval(()=>{
+  const e=document.createElement("div");
+  e.className="emoji";
+  e.innerText=em[Math.floor(Math.random()*em.length)];
+  e.style.left=Math.random()*100+"vw";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),6000);
+},400);
+}
+</script>
+
+</body>
+</html>
